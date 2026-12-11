@@ -1,3 +1,4 @@
+
 // NEXORA — Prisma schema (PostgreSQL)
 // Docs: documentation/DATABASE.md
 
@@ -6,8 +7,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // ─────────────────────────── Enums ────────────────────────────
@@ -42,7 +44,7 @@ enum MenuLocation {
 
 model Role {
   id          String   @id @default(cuid())
-  name        String   @unique // ADMIN | EDITOR | VIEWER
+  name        String   @unique
   description String?
   users       User[]
   createdAt   DateTime @default(now())
@@ -57,13 +59,13 @@ model User {
   isActive     Boolean       @default(true)
   lastLoginAt  DateTime?
   roleId       String
-  role         Role           @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  role         Role          @relation(fields: [roleId], references: [id], onDelete: Restrict)
   sessions     Session[]
   activityLogs ActivityLog[]
-  media        Media[]        @relation("MediaUploader")
+  media        Media[]       @relation("MediaUploader")
   posts        BlogPost[]
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 
   @@index([roleId])
 }
@@ -114,10 +116,10 @@ model ActivityLog {
 
 model Language {
   id         String   @id @default(cuid())
-  code       String   @unique // ISO 639-1, e.g. en, fa
-  name       String // English name, e.g. "English"
-  nativeName String // e.g. "فارسی"
-  dir        String // ltr | rtl
+  code       String   @unique
+  name       String
+  nativeName String
+  dir        String
   isActive   Boolean  @default(true)
   isDefault  Boolean  @default(false)
   sortOrder  Int      @default(0)
@@ -139,14 +141,14 @@ model Category {
 }
 
 model CategoryTranslation {
-  id         String   @id @default(cuid())
-  categoryId String
-  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  locale     String
-  name       String
+  id          String   @id @default(cuid())
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  locale      String
+  name        String
   description String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([categoryId, locale])
 }
@@ -181,7 +183,7 @@ model Project {
   status        ContentStatus       @default(DRAFT)
   featured      Boolean             @default(false)
   sortOrder     Int                 @default(0)
-  coverImageId String?
+  coverImageId  String?
   coverImage    Media?              @relation("ProjectCover", fields: [coverImageId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   liveUrl       String?
   repositoryUrl String?
@@ -218,24 +220,24 @@ model ProjectTranslation {
 }
 
 model BlogPost {
-  id            String           @id @default(cuid())
-  slug          String          @unique
-  status        ContentStatus    @default(DRAFT)
-  featured      Boolean          @default(false)
+  id             String           @id @default(cuid())
+  slug           String           @unique
+  status         ContentStatus    @default(DRAFT)
+  featured       Boolean          @default(false)
   readingMinutes Int?
-  coverImageId  String?
-  coverImage    Media?           @relation("PostCover", fields: [coverImageId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  categoryId    String?
-  category      Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  tags          Tag[]
-  authorId      String?
-  author        User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
-  translations  BlogTranslation[]
-  viewCount     Int              @default(0)
-  publishedAt   DateTime?
-  scheduledAt   DateTime?
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  coverImageId   String?
+  coverImage     Media?           @relation("PostCover", fields: [coverImageId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  categoryId     String?
+  category       Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags           Tag[]
+  authorId       String?
+  author         User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  translations   BlogTranslation[]
+  viewCount      Int              @default(0)
+  publishedAt    DateTime?
+  scheduledAt    DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
 
   @@index([status, publishedAt])
   @@index([featured, status])
@@ -265,8 +267,8 @@ model Service {
   status        ContentStatus       @default(DRAFT)
   featured      Boolean             @default(false)
   sortOrder     Int                 @default(0)
-  icon          String? // lucide icon name rendered in the UI
-  coverImageId String?
+  icon          String?
+  coverImageId  String?
   coverImage    Media?              @relation("ServiceCover", fields: [coverImageId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   translations  ServiceTranslation[]
   publishedAt   DateTime?
@@ -304,8 +306,8 @@ model Testimonial {
   translations TestimonialTranslation[]
   publishedAt  DateTime?
   scheduledAt  DateTime?
-  createdAt    DateTime             @default(now())
-  updatedAt    DateTime             @updatedAt
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
 
   @@index([status, featured])
 }
@@ -346,18 +348,18 @@ model ContactMessage {
 
 model Media {
   id           String   @id @default(cuid())
-  filename     String // stored filename / object key
+  filename     String
   originalName String
-  path         String // relative path (local) or object key (s3)
+  path         String
   mimeType     String
-  size         Int // bytes
+  size         Int
   width        Int?
   height       Int?
   alt          String?
-  storage      String @default("local") // local | s3
+  storage      String   @default("local")
   uploadedById String?
-  uploadedBy   User?   @relation("MediaUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
-  createdAt     DateTime @default(now())
+  uploadedBy   User?    @relation("MediaUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
 
   projects Project[] @relation("ProjectCover")
   posts    BlogPost[] @relation("PostCover")
@@ -370,7 +372,7 @@ model Media {
 // ─────────────────── Settings & navigation ────────────────────
 
 model Setting {
-  key       String   @unique
+  key       String   @id
   value     Json
   updatedAt DateTime @updatedAt
 }
@@ -384,16 +386,16 @@ model NavigationMenu {
 }
 
 model NavigationItem {
-  id           String          @id @default(cuid())
+  id           String         @id @default(cuid())
   menuId       String
-  menu         NavigationMenu  @relation(fields: [menuId], references: [id], onDelete: Cascade)
-  label        Json // { "en": "...", "fa": "..." }
+  menu         NavigationMenu @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  label        Json
   href         String
-  sortOrder    Int             @default(0)
-  isActive     Boolean         @default(true)
-  openInNewTab Boolean         @default(false)
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  sortOrder    Int            @default(0)
+  isActive     Boolean        @default(true)
+  openInNewTab Boolean        @default(false)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
 
   @@index([menuId, sortOrder])
 }
@@ -406,7 +408,7 @@ model AnalyticsEvent {
   path        String
   locale      String?
   entityId    String?
-  visitorHash String? // salted hash of a per-session pseudonymous id — no raw IPs stored
+  visitorHash String?
   referrer    String?
   createdAt   DateTime           @default(now())
 
