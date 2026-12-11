@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NEXORA
 
 Premium personal developer portfolio & software development services platform.
@@ -126,3 +127,6 @@ npm start                  # PORT=3000
 ## License
 
 MIT — see [LICENSE](LICENSE).
+=======
+# NEXORA
+>>>>>>> ca673e8bdade2a2482486788db985ee1600be39c

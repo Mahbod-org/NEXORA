@@ -1,0 +1,217 @@
+{
+  "common": {
+    "brand": "NEXORA",
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "notFoundTitle": "404 — Page not found",
+    "notFoundDescription": "The page you are looking for does not exist or has been moved. Let's get you back on track.",
+    "backHome": "Back to homepage",
+    "viewAll": "View all",
+    "readMore": "Read more",
+    "learnMore": "Learn more",
+    "getInTouch": "Get in touch",
+    "backToProjects": "Back to projects",
+    "backToBlog": "Back to blog",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source code",
+    "publishedOn": "Published on {date}",
+    "readingTime": "{minutes} min read",
+    "by": "By {author}",
+    "tags": "Tags",
+    "category": "Category",
+    "technologies": "Technologies",
+    "emptyProjectsTitle": "No projects published yet",
+    "emptyProjectsDescription": "Featured work will appear here as soon as projects are published from the dashboard.",
+    "emptyBlogTitle": "No articles published yet",
+    "emptyBlogDescription": "Articles will appear here as soon as they are published from the dashboard.",
+    "emptyTestimonialsTitle": "No testimonials published yet",
+    "emptyTestimonialsDescription": "Published testimonials will appear here.",
+    "breadcrumbHome": "Home",
+    "toggleTheme": "Toggle theme",
+    "switchLanguage": "Switch language",
+    "builtWith": "Built with Next.js, PostgreSQL and Prisma"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "admin": "Admin",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "hero": {
+    "badge": "Premium development studio",
+    "title1": "Building software that",
+    "title2": "works, scales, lasts.",
+    "subtitle": "Full-stack web applications, admin dashboards, APIs and automation — engineered end to end with a senior engineering mindset: clean architecture, typed code, tested behavior.",
+    "ctaPrimary": "Explore projects",
+    "ctaSecondary": "Start a project",
+    "terminalHint": "this is how quality gets shipped",
+    "available": "Available for new projects"
+  },
+  "skills": {
+    "title": "Technology stack",
+    "subtitle": "A focused set of tools, chosen for reliability and long-term maintainability.",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "database": "Data & infrastructure",
+    "automation": "Automation & bots"
+  },
+  "sections": {
+    "services": {
+      "title": "Services",
+      "subtitle": "What can be built for you",
+      "cta": "Discuss this service",
+      "viewAll": "All services"
+    },
+    "projects": {
+      "title": "Featured projects",
+      "subtitle": "Selected work — each project solves a real problem with a clean implementation.",
+      "viewAll": "All projects",
+      "details": "Project details"
+    },
+    "testimonials": {
+      "title": "What people say",
+      "subtitle": "Sample placeholder testimonials — replace them with real client feedback from the dashboard.",
+      "note": "Sample content"
+    },
+    "blog": {
+      "title": "Latest articles",
+      "subtitle": "Notes on engineering, architecture and shipping software.",
+      "viewAll": "All articles"
+    },
+    "cta": {
+      "title": "Have an idea worth building?",
+      "subtitle": "Tell me about your project — scope, goals and timeline — and get a clear, honest technical assessment.",
+      "button": "Start the conversation"
+    },
+    "contact": {
+      "title": "Contact",
+      "subtitle": "Use the form for project inquiries, questions or collaboration. Every submission is stored and answered.",
+      "name": "Your name",
+      "email": "Email address",
+      "subject": "Subject",
+      "message": "Message",
+      "placeholderName": "Jane Doe",
+      "placeholderEmail": "jane@example.com",
+      "placeholderSubject": "I need a web application for…",
+      "placeholderMessage": "Tell me about your project: goals, features, timeline…",
+      "submit": "Send message",
+      "submitting": "Sending…",
+      "successTitle": "Message sent",
+      "successDescription": "Thank you. Your message has been saved and will be answered as soon as possible.",
+      "another": "Send another message",
+      "errorGeneric": "Something went wrong. Please review the highlighted fields and try again.",
+      "errorRateLimited": "Too many messages from your network. Please try again later.",
+      "errorRequired": "This field is required",
+      "errorEmail": "Please enter a valid email address",
+      "errorMin": "This value is too short",
+      "privacyNote": "Your data is only used to answer your inquiry. See the privacy policy."
+    }
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "The developer behind NEXORA",
+    "introTitle": "Engineering first",
+    "intro": "NEXORA is the personal brand of a full-stack developer who believes software should be boring in the right places: predictable, tested, observable — and delightful where it touches people.",
+    "paragraphs": [
+      "Every project starts with understanding the problem before writing code: what the product must do, what it must never break, and what it will need a year from now. That discipline shapes everything from the data model to the last pixel of the UI.",
+      "The stack is deliberately modern but mature: Next.js and TypeScript on the frontend, Node.js and Python on the backend, PostgreSQL as the source of truth, and infrastructure that can start small and scale without a rewrite."
+    ],
+    "valuesTitle": "How I work",
+    "values": [
+      { "title": "Clarity", "description": "Simple architectures, readable code and honest communication — you always know what is happening and why." },
+      { "title": "Quality", "description": "Typed code, automated tests, code reviews and security by default. Quality is a habit, not a phase." },
+      { "title": "Ownership", "description": "From the first sketch to production monitoring — one responsible partner for the whole lifecycle." },
+      { "title": "Longevity", "description": "Decisions are made for the system your business will run next year, not for a demo next week." }
+    ],
+    "stackTitle": "At a glance",
+    "stack": [
+      { "label": "Web platform", "value": "Next.js · React · TypeScript" },
+      { "label": "Backend", "value": "Node.js · Python · REST & GraphQL APIs" },
+      { "label": "Database", "value": "PostgreSQL · Prisma · Redis" },
+      { "label": "Delivery", "value": "Docker · CI/CD · Monitoring" }
+    ]
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "Professional software development services — from a single landing page to a complete platform.",
+    "emptyTitle": "No services published yet",
+    "emptyDescription": "Published services will appear here as soon as they are configured in the dashboard.",
+    "includes": "What's included"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A selection of published work. Every project page documents the problem, the solution and the stack behind it.",
+    "emptyTitle": "No projects published yet",
+    "emptyDescription": "Published projects will appear here as soon as they are added in the dashboard.",
+    "overview": "Overview"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Articles about web development, architecture, and building reliable software.",
+    "emptyTitle": "No articles published yet",
+    "emptyDescription": "Published articles will appear here as soon as they are written in the dashboard."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: January 2026",
+    "sections": [
+      { "title": "Overview", "body": "This privacy policy explains what data this website collects, why it is collected, and how it is protected. It applies to all pages under this domain." },
+      { "title": "Analytics", "body": "This website runs privacy-conscious, cookie-free analytics. Page views are recorded with a pseudonymous, rotating identifier. No IP addresses, no cross-site tracking and no advertising profiles are involved." },
+      { "title": "Contact form", "body": "When you submit the contact form, your name, email address, subject and message are stored in the site database so your inquiry can be answered. This data is never sold or shared with third parties." },
+      { "title": "Cookies", "body": "The site sets a strictly necessary cookie for the administrator session. The language and theme preferences are stored locally in your browser. No tracking cookies are used." },
+      { "title": "Your rights", "body": "You can request access to, correction of, or deletion of any personal data stored about you by using the contact form. Requests are answered within a reasonable time." },
+      { "title": "Changes", "body": "If this policy changes, the updated date above will change too. Material changes will be highlighted on this page." }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "updated": "Last updated: January 2026",
+    "sections": [
+      { "title": "Acceptance", "body": "By accessing this website you agree to these terms. If you do not agree, please do not use the site. These terms apply to the informational content of this website; project work is governed by individual written agreements." },
+      { "title": "Content", "body": "All content on this website — including text, graphics and code samples — belongs to the site owner unless stated otherwise. Sample content is provided as-is for demonstration purposes." },
+      { "title": "Use of the contact form", "body": "The contact form may only be used for legitimate inquiries. Automated submissions, spam and misuse are prohibited and will be filtered." },
+      { "title": "Liability", "body": "This website and its content are provided without warranties of any kind. The owner is not liable for any damages arising from the use of this website." },
+      { "title": "Governing law", "body": "These terms are governed by the applicable law of the site owner's jurisdiction, unless a project contract specifies otherwise." }
+    ]
+  },
+  "seo": {
+    "home": {
+      "title": "NEXORA — Premium development services & portfolio",
+      "description": "Full-stack web applications, dashboards, APIs and Telegram bots, engineered end to end with clean architecture and tested code."
+    },
+    "about": {
+      "title": "About — NEXORA",
+      "description": "The developer and engineering principles behind NEXORA: clarity, quality, ownership and longevity."
+    },
+    "services": {
+      "title": "Services — NEXORA",
+      "description": "Web development, frontend, backend, Python, Telegram bots, admin dashboards and custom web applications."
+    },
+    "projects": {
+      "title": "Projects — NEXORA",
+      "description": "Selected projects with their goals, implementation notes and technology stacks."
+    },
+    "blog": {
+      "title": "Blog — NEXORA",
+      "description": "Articles about web development, architecture and shipping reliable software."
+    },
+    "contact": {
+      "title": "Contact — NEXORA",
+      "description": "Get in touch about your next web application, dashboard, API or automation project."
+    },
+    "privacy": {
+      "title": "Privacy Policy — NEXORA",
+      "description": "How this website handles data: privacy-conscious analytics, contact form data and cookies."
+    },
+    "terms": {
+      "title": "Terms of Service — NEXORA",
+      "description": "The terms that govern the use of this website."
+    }
+  }
+}

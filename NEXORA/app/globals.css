@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme */
+    --c-background: 248 250 252;
+    --c-foreground: 15 23 42;
+    --c-muted: 100 116 139;
+    --c-surface: 255 255 255;
+    --c-elevated: 241 245 249;
+    --c-border: 226 232 240;
+    --c-primary: 79 70 229;
+    --c-primary-hover: 67 56 202;
+    --c-primary-fg: 255 255 255;
+    --c-accent: 6 182 212;
+    --c-accent-soft: 199 210 254;
+  }
+
+  .dark {
+    /* Dark theme: deep navy / near-black */
+    --c-background: 5 8 22;
+    --c-foreground: 226 232 240;
+    --c-muted: 148 163 184;
+    --c-surface: 10 17 35;
+    --c-elevated: 16 26 48;
+    --c-border: 35 46 76;
+    --c-primary: 129 140 248;
+    --c-primary-hover: 148 163 255;
+    --c-primary-fg: 255 255 255;
+    --c-accent: 34 211 238;
+    --c-accent-soft: 17 24 47;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-primary) / 0.9);
+  }
+
+  /* smooth theme transitions without transitioning every property globally */
+  body,
+  header,
+  footer,
+  nav,
+  main,
+  section,
+  article,
+  aside,
+  div,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    transition: background-color 0.3s ease, border-color 0.3s ease,
+      color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
+  }
+
+  /* scrollbar */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-border));
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .glass {
+    @apply border border-border bg-surface/70 backdrop-blur-md;
+  }
+
+  .text-gradient {
+
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .glow-dot {
+    @apply absolute rounded-full bg-accent/30 blur-2xl;
+    animation: pulse-glow 5s ease-in-out infinite;
+  }
+
+  /* hero animated grid backdrop */
+  .tech-grid {
+    background-image: linear-gradient(to right, rgb(var(--c-border) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-border) / 0.55) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* focused visible outline for keyboard users */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-primary));
+    outline-offset: 2px;
+  }
+}
+
+/* Long-form article/project content */
+.prose-nexora {
+  @apply text-foreground/90 leading-8;
+}
+.prose-nexora h2 {
+  @apply mt-10 mb-4 text-2xl font-bold text-foreground;
+}
+.prose-nexora h3 {
+  @apply mt-8 mb-3 text-xl font-semibold text-foreground;
+}
+.prose-nexora p {
+  @apply mb-4;
+}
+.prose-nexora ul {
+  @apply mb-4 list-disc space-y-2 ps-5;
+}
+.prose-nexora code {
+  @apply rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-accent;
+}
+.prose-nexora pre {
+  @apply overflow-x-auto rounded-lg bg-surface p-4 font-mono text-sm;
+}
+.prose-nexora blockquote {
+  @apply border-s-4 border-primary bg-surface ps-4 text-muted italic;
+}
